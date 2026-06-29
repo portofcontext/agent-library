@@ -28,6 +28,9 @@ class ParserRegistry:
         self.register(".md", MarkdownParser, AssetType.TEXT)
         self.register(".markdown", MarkdownParser, AssetType.TEXT)
         self.register(".txt", MarkdownParser, AssetType.TEXT)
+        # Makefile partials — no Make grammar in the code parser, so index as
+        # text (full-text + semantic). Covers shared .mk recipe bodies.
+        self.register(".mk", MarkdownParser, AssetType.TEXT)
 
         # Obsidian markdown
         # Note: Obsidian files are detected based on vault structure,
